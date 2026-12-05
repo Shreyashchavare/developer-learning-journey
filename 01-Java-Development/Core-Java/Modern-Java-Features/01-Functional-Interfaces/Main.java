@@ -71,6 +71,46 @@ public class Main {
         void    accept(T t)     Performs this operation on the given argument.
         default Consumer<T>     andThen(Consumer<? super T> after)      Returns a composed Consumer that performs, in sequence, this operation followed by the after operation.
          */
-        Consumer<Employee> isEligible = Consumer.accept()
-    }
+        System.out.println("\n --- Consumer Examples ---");
+
+        //1. Define Individual Consumer
+        Consumer<Employee> printName = emp ->
+                System.out.println("Employee: " + emp.getName());
+        Consumer<Employee> printBonusStatus = emp -> {
+            if(eligible.test(emp)) {
+                System.out.println(" -> Status: Eligible for IT Bonus! ");
+            }else{
+                System.out.println(" -> Status: Not Eligible for IT Bonus! ");
+            }
+        };
+
+        //2. Demonstrate accept() on a single employee
+        System.out.println("Single check using accept():");
+        printName.accept(employees.get(0));
+        printBonusStatus.accept(employees.get(0));
+
+        //3. Demonstrate .andThen()
+        System.out.println("\nChained check using andThen() on all employees:");
+        Consumer<Employee> fullEmployeeReport = printName.andThen(printBonusStatus);
+
+        employees.forEach(fullEmployeeReport);
+
+
+        // Function => Transform data (Input T -> Output R)
+        /*
+        R apply(T t)                        Applies this function to the given argument.
+        default Function andThen(after)     Executes current function first, then the 'after' function.
+        default Function compose(before)    Executes 'before' function first, then the current function.
+        static Function identity()          Returns a function that always returns its input argument.
+         */
+
+
+        System.out.println("--- Function Examples ---");
+
+        //1. Basic apply()
+        Function<Employee, String> getName = emp -> emp.getName();
+        System.out.println("First Employee Name: " +  getName.apply(employees.get(0)));
+
+        //2. Transform Object to Calculation
+        }
 }
