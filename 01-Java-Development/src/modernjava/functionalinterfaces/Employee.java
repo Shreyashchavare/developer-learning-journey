@@ -1,3 +1,5 @@
+package modernjava.functionalinterfaces;
+
 
 public class Employee {
 
@@ -37,3 +39,4 @@ public class Employee {
                 department + " | " + salary;
     }
 }
+

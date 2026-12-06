@@ -1,3 +1,5 @@
+package modernjava.lambda;
+
 
 import java.time.LocalDate;
 import java.util.*;
@@ -123,47 +125,47 @@ public class Main {
                 "sneha@gmail.com"
         ));
         // M - 1: Traditional Method
-            System.out.println("\nM1: Older than 25");
-            printPersonsOlderThan(roster, 25);
+        System.out.println("\nM1: Older than 25");
+        printPersonsOlderThan(roster, 25);
 
         // M - 2: Tradtional method for within the range
-            System.out.println("\nM2: Age between 20 and 30");
-            printPersonsWithinAgeRange(roster, 20, 30);
+        System.out.println("\nM2: Age between 20 and 30");
+        printPersonsWithinAgeRange(roster, 20, 30);
 
         // M - 3: Functional Interface
-            System.out.println("\nM3: Functional interface implementation");
-            printPersons(roster, new CheckMalePerson());
+        System.out.println("\nM3: Functional interface implementation");
+        printPersons(roster, new CheckMalePerson());
 
         // M - 4: Anonymous Class
-            System.out.println("\nM4: Anonymous class");
-            printPersons(roster, new CheckPerson(){
-                @Override
-                public boolean test(Person p ){
-                    return p.getGender() == Person.Sex.MALE;
-                }
-            });
+        System.out.println("\nM4: Anonymous class");
+        printPersons(roster, new CheckPerson(){
+            @Override
+            public boolean test(Person p ){
+                return p.getGender() == Person.Sex.MALE;
+            }
+        });
 
         // M - 5 : Lambda Expression
-            System.out.println("\nM5: Lambda expression");
+        System.out.println("\nM5: Lambda expression");
         printPersons(
                 roster,
                 p -> p.getGender() == Person.Sex.MALE
         );
 
         // M - 6 : Functional interface
-            System.out.println("\nM6: Predicate");
-            Predicate<Person> isMale =
-                    p -> p.getGender() == Person.Sex.MALE;
+        System.out.println("\nM6: Predicate");
+        Predicate<Person> isMale =
+                p -> p.getGender() == Person.Sex.MALE;
 
-            for (Person p : roster) {
-                if (isMale.test(p)) {
-                    p.printPerson();
-                }
+        for (Person p : roster) {
+            if (isMale.test(p)) {
+                p.printPerson();
             }
+        }
 
 
         // M - 7 : Predicate, Consumer and Function
-            System.out.println("\nM7: Predicate, Function, Consumer");
+        System.out.println("\nM7: Predicate, Function, Consumer");
         processPersons(
 
                 roster,
@@ -181,7 +183,7 @@ public class Main {
         );
 
         // M - 8 : Generics
-            System.out.println("\nM8: Generic method");
+        System.out.println("\nM8: Generic method");
         processElements(
                 roster,
                 p -> p.getGender() == Person.Sex.MALE,
@@ -190,7 +192,7 @@ public class Main {
         );
 
         // M - 9 : Stream API
-            System.out.println("\nM9: Stream API");
+        System.out.println("\nM9: Stream API");
         roster.stream()
 
                 // Filter male users aged 18-25

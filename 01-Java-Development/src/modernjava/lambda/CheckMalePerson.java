@@ -1,3 +1,4 @@
+package modernjava.lambda;
 
 class CheckMalePerson implements CheckPerson {
 

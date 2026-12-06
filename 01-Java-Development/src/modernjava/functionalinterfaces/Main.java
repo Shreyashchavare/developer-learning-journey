@@ -1,4 +1,7 @@
+package modernjava.functionalinterfaces;
 
+
+import java.io.FilenameFilter;
 import java.util.*;
 import java.util.function.*;
 
@@ -111,6 +114,52 @@ public class Main {
         Function<Employee, String> getName = emp -> emp.getName();
         System.out.println("First Employee Name: " +  getName.apply(employees.get(0)));
 
-        //2. Transform Object to Calculation
-        }
+        //2. Transform Object to Calculation: Calculate 10% Bonus
+        Function<Employee, Double> calculateBonus = emp -> emp.getSalary() * 0.10;
+        System.out.println("Rahul's Bonus" + calculateBonus.apply(employees.get(0)));
+
+        //3. Using Function with streams(map)
+        System.out.println("\nAll Employees Names (via Stream.map):");
+        employees.stream().map(getName).forEach(System.out::println);
+
+        //4. Chaining with andThen(): Get name -> convert to uppercase
+        Function<String, String> toUpperCase = str -> str.toUpperCase();
+        Function<Employee, String> getUpperName = getName.andThen(toUpperCase);
+
+        System.out.println("\nUpperCase name using andThen():");
+        employees.stream().map(getUpperName).forEach(System.out::println);
+
+        //5. Chaining with compose(): Add prefix <- Get Name
+        // Note: compose runs the argument function FIRST, then the caller function
+        Function<String, String> addPrefix  = name -> "EMP_" + name;
+        Function<Employee, String> getPrefixedName = addPrefix.compose(getName);
+
+        System.out.println("\nPrefixed names using compose():");
+        System.out.println(getPrefixedName.apply(employees.get(1)));
+
+
+        // 1. Supplier to create a default/fallback Employee object
+        Supplier<Employee> defaultEmployeeSupplier = () -> new Employee(0, "Guest", "General", 20000);
+        // 2. Supplier to generate the initial list of employees
+        Supplier<List<Employee>> employeeListSupplier = () -> Arrays.asList(
+                new Employee(1, "Rahul", "IT", 45000),
+                new Employee(2, "Priya", "HR", 25000),
+                new Employee(3, "Amit", "IT", 55000),
+                new Employee(4, "Sneha", "Finance", 35000),
+                new Employee(5, "Rohan", "IT", 28000)
+        );
+
+        List<Employee> employeeList = employeeListSupplier.get();
+        // 3. Practical use with Optional.orElseGet(Supplier)
+        // Find an employee in "Marketing" or lazily create a default one
+        Employee marketingEmp = employees.stream()
+                .filter(e -> e.getDepartment().equals("Marketing"))
+                .findFirst()
+                .orElseGet(defaultEmployeeSupplier);
+
+        System.out.println("\nMarketing Employee (or Default):");
+        System.out.println(marketingEmp);
+
+
+    }
 }
